@@ -1,12 +1,13 @@
 <h2>Produtos</h2>
 
+<button (click)="alternarFiltro()">
+  {{ apenasEstoqueBaixo() ? 'Mostrar Todos' : 'Só estoque baixo' }}
+</button>
+
 <ul>
-  @for (produto of produtos; track produto.id) {
-    <li>
-      {{ produto.nome }} | R$ {{ produto.preco }} | Estoque: {{ produto.estoque }}
-      @if (produto.estoque <= 5) {
-        <strong>(estoque baixo)</strong>
-      }
+  @for (produto of produtosVisiveis(); track produto.id) {
+    <li [class.alerta]="produto.estoque <= 5">
+      {{ produto.nome }} | {{ produto.preco | currency: 'BRL' }} | Estoque: {{ produto.estoque }}
     </li>
   }
 </ul>

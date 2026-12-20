@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 
 interface Produto {
   id: number;
@@ -8,7 +9,7 @@ interface Produto {
 }
 
 @Component({
-  imports: [],
+  imports: [CurrencyPipe],
   selector: 'app-produto-lista',
   styleUrl: './produto-lista.css',
   templateUrl: './produto-lista.html',
@@ -21,4 +22,14 @@ export class ProdutoLista {
     { id: 4, nome: 'Café 500g', preco: 18.9, estoque: 5 },
     { id: 5, nome: 'Óleo de soja 900ml', preco: 7.99, estoque: 60 },
   ];
+
+  apenasEstoqueBaixo = signal(false);
+
+  produtosVisiveis = computed(() =>
+    this.apenasEstoqueBaixo() ? this.produtos.filter((p) => p.estoque <= 5) : this.produtos,
+  );
+
+  alternarFiltro() {
+    this.apenasEstoqueBaixo.update((valor) => !valor);
+  }
 }
