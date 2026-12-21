@@ -1,4 +1,6 @@
-import { Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { Observable, map } from 'rxjs';
 
 export interface Produto {
   id: number;
@@ -9,19 +11,13 @@ export interface Produto {
 
 @Service()
 export class ProdutoService {
-  private produtos: Produto[] = [
-    { id: 1, nome: 'Arroz 5kg', preco: 27.9, estoque: 40 },
-    { id: 2, nome: 'Feijão carioca 1kg', preco: 8.49, estoque: 3 },
-    { id: 3, nome: 'Leite integral 1L', preco: 5.29, estoque: 120 },
-    { id: 4, nome: 'Café 500g', preco: 18.9, estoque: 5 },
-    { id: 5, nome: 'Óleo de soja 900ml', preco: 7.99, estoque: 60 },
-  ];
+  private http = inject(HttpClient);
 
-  listar(): Produto[] {
-    return this.produtos;
+  listar(): Observable<Produto[]> {
+    return this.http.get<Produto[]>('/produtos.json');
   }
 
-  buscaPorId(id: number): Produto | undefined {
-    return this.produtos.find((p) => p.id === id);
+  buscaPorId(id: number): Observable<Produto | undefined> {
+    return this.listar().pipe(map((lista) => lista.find((p) => p.id === id)));
   }
 }

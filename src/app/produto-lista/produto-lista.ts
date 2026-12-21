@@ -1,6 +1,7 @@
 import { Component, computed, signal, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ProdutoService } from '../produto-service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [CurrencyPipe],
@@ -10,12 +11,12 @@ import { ProdutoService } from '../produto-service';
 })
 export class ProdutoLista {
   private produtoService = inject(ProdutoService);
-  produtos = this.produtoService.listar();
+  produtos = toSignal(this.produtoService.listar(), { initialValue: [] });
 
   apenasEstoqueBaixo = signal(false);
 
   produtosVisiveis = computed(() =>
-    this.apenasEstoqueBaixo() ? this.produtos.filter((p) => p.estoque <= 5) : this.produtos,
+    this.apenasEstoqueBaixo() ? this.produtos().filter((p) => p.estoque <= 5) : this.produtos(),
   );
 
   alternarFiltro() {
