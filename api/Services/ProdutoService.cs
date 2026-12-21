@@ -16,4 +16,9 @@ public class ProdutoService : IProdutoService
     public List<Produto> Listar() => _produtos;
 
     public Produto? BuscaPorId(int id) => _produtos.FirstOrDefault(p => p.Id == id);
+    public List<Produto> ListarEstoqueBaixo(int limite = 5) =>
+        _produtos
+            .Where(p => p.Estoque <= limite)
+            .OrderBy(p => p.Estoque)
+            .ToList();
 }

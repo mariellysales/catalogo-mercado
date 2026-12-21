@@ -14,4 +14,6 @@ app.MapGet("/produtos", (IProdutoService service) => service.Listar());
 app.MapGet("/produtos/{id}", (int id, IProdutoService service) =>
     service.BuscaPorId(id) is { } produto ? Results.Ok(produto) : Results.NotFound());
 
+app.MapGet("/produtos/estoque-baixo", (IProdutoService service) => service.ListarEstoqueBaixo());
+
 app.Run();
