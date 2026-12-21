@@ -1,0 +1,12 @@
+<a routerLink="/produtos">Voltar</a>
+
+@if (produto(); as p) {
+  <h2>{{ p.nome }}</h2>
+  <p>Preço: {{ p.preco | currency: 'BRL' }}</p>
+  <p>Estoque: {{ p.estoque }}</p>
+  @if (p.estoque <= 5) {
+    <p class="alerta">Estoque baixo: repor</p>
+  }
+} @else {
+  <p>Carregando...</p>
+}

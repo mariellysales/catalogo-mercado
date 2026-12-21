@@ -7,7 +7,7 @@
 <ul>
   @for (produto of produtosVisiveis(); track produto.id) {
     <li [class.alerta]="produto.estoque <= 5">
-      {{ produto.nome }} | {{ produto.preco | currency: 'BRL' }} | Estoque: {{ produto.estoque }}
+      <a [routerLink]="['/produtos', produto.id]">{{ produto.nome }}</a>
     </li>
   }
 </ul>
