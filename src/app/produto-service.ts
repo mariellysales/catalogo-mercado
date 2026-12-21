@@ -12,12 +12,13 @@ export interface Produto {
 @Service()
 export class ProdutoService {
   private http = inject(HttpClient);
+  private api = 'http://localhost:5065';
 
   listar(): Observable<Produto[]> {
-    return this.http.get<Produto[]>('/produtos.json');
+    return this.http.get<Produto[]>(`${this.api}/produtos`);
   }
 
   buscaPorId(id: number): Observable<Produto | undefined> {
-    return this.listar().pipe(map((lista) => lista.find((p) => p.id === id)));
+    return this.http.get<Produto>(`${this.api}/produtos/${id}`);
   }
 }
