@@ -1,0 +1,27 @@
+import { Service } from '@angular/core';
+
+export interface Produto {
+  id: number;
+  nome: string;
+  preco: number;
+  estoque: number;
+}
+
+@Service()
+export class ProdutoService {
+  private produtos: Produto[] = [
+    { id: 1, nome: 'Arroz 5kg', preco: 27.9, estoque: 40 },
+    { id: 2, nome: 'Feijão carioca 1kg', preco: 8.49, estoque: 3 },
+    { id: 3, nome: 'Leite integral 1L', preco: 5.29, estoque: 120 },
+    { id: 4, nome: 'Café 500g', preco: 18.9, estoque: 5 },
+    { id: 5, nome: 'Óleo de soja 900ml', preco: 7.99, estoque: 60 },
+  ];
+
+  listar(): Produto[] {
+    return this.produtos;
+  }
+
+  buscaPorId(id: number): Produto | undefined {
+    return this.produtos.find((p) => p.id === id);
+  }
+}
