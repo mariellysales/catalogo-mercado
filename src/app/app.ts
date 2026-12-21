@@ -1,13 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+
+import { PoMenuItem, PoMenuModule, PoPageModule, PoToolbarModule } from '@po-ui/ng-components';
 import { RouterOutlet } from '@angular/router';
-import { ProdutoLista } from './produto-lista/produto-lista';
 
 @Component({
-  imports: [RouterOutlet, ProdutoLista],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [CommonModule, PoToolbarModule, PoMenuModule, PoPageModule, RouterOutlet],
   templateUrl: './app.html',
+  styleUrls: ['./app.css'],
 })
 export class App {
-  protected readonly title = signal('catalogo-mercado');
+  readonly menus: Array<PoMenuItem> = [{ label: 'Produtos', link: '/produtos' }];
 }

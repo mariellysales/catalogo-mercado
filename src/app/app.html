@@ -1,2 +1,7 @@
-<h1>{{ title() }}</h1>
-<router-outlet />
+<div class="po-wrapper">
+  <po-toolbar p-title="Catálogo do Mercado"></po-toolbar>
+
+  <po-menu [p-menus]="menus"></po-menu>
+
+  <router-outlet />
+</div>

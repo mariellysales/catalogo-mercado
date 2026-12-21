@@ -3,9 +3,10 @@ import { CurrencyPipe } from '@angular/common';
 import { ProdutoService } from '../produto-service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { PoPageModule } from '@po-ui/ng-components';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, PoPageModule],
   selector: 'app-produto-lista',
   styleUrl: './produto-lista.css',
   templateUrl: './produto-lista.html',

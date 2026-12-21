@@ -1,13 +1,24 @@
-<h2>Produtos</h2>
+<po-page-default p-title="Produtos">
+  <div class="barra">
+    <span class="contagem">{{ produtosVisiveis().length }} produtos</span>
 
-<button (click)="alternarFiltro()">
-  {{ apenasEstoqueBaixo() ? 'Mostrar Todos' : 'Só estoque baixo' }}
-</button>
+    <button class="filtro" [class.ativo]="apenasEstoqueBaixo()" (click)="alternarFiltro()">
+      {{ apenasEstoqueBaixo() ? 'Mostrar todos' : 'Só estoque baixo' }}
+    </button>
+  </div>
 
-<ul>
-  @for (produto of produtosVisiveis(); track produto.id) {
-    <li [class.alerta]="produto.estoque <= 5">
-      <a [routerLink]="['/produtos', produto.id]">{{ produto.nome }}</a>
-    </li>
-  }
-</ul>
+  <ul class="lista">
+    @for (produto of produtosVisiveis(); track produto.id) {
+      <li>
+        <a class="item" [routerLink]="['/produtos', produto.id]">
+          <span class="nome">{{ produto.nome }}</span>
+          @if (produto.estoque <= 5) {
+            <span class="alerta">Estoque baixo</span>
+          }
+        </a>
+      </li>
+    } @empty {
+      <li class="vazio">Nenhum produto encontrado. A API está rodando?</li>
+    }
+  </ul>
+</po-page-default>

@@ -1,12 +1,20 @@
-<a routerLink="/produtos">Voltar</a>
+<po-page-default
+  [p-title]="produto()?.nome ?? 'Produto'"
+  [p-breadcrumb]="breadcrumb()"
+  [p-actions]="acoes"
+>
+  @if (produto(); as p) {
+    <po-widget p-title="Informações do produto">
+      <div class="po-row">
+        <po-info class="po-md-6" p-label="Preço" [p-value]="(p.preco | currency: 'BRL') ?? ''"></po-info>
+        <po-info class="po-md-6" p-label="Estoque" [p-value]="p.estoque + ' unidades'"></po-info>
+      </div>
 
-@if (produto(); as p) {
-  <h2>{{ p.nome }}</h2>
-  <p>Preço: {{ p.preco | currency: 'BRL' }}</p>
-  <p>Estoque: {{ p.estoque }}</p>
-  @if (p.estoque <= 5) {
-    <p class="alerta">Estoque baixo: repor</p>
+      @if (p.estoque <= 5) {
+        <po-tag class="alerta" [p-type]="tipoAlerta" p-value="Estoque baixo: repor"></po-tag>
+      }
+    </po-widget>
+  } @else {
+    <p>Carregando...</p>
   }
-} @else {
-  <p>Carregando...</p>
-}
+</po-page-default>
