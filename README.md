@@ -1,59 +1,77 @@
-# CatalogoMercado
+# Catálogo do Mercado
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Catálogo de produtos de mercado com front em **Angular** e API em **C# (ASP.NET Core)**, usando a biblioteca de componentes **PO UI**. Projeto de estudo: venho do back-end com PHP/Laravel e construí este projeto para aprender o ecossistema Angular + .NET na prática, um conceito por commit.
 
-## Development server
+## O que o projeto faz
 
-To start a local development server, run:
+- Lista os produtos numa tabela com preço formatado em reais e etiqueta de situação do estoque
+- Filtra só os produtos com estoque baixo (5 unidades ou menos)
+- Abre o detalhe de cada produto, com preço, estoque e alerta de reposição
+
+## Tecnologias e conceitos praticados
+
+**Front-end (Angular 22)**
+- Componentes standalone, templates com `@for` e `@if`
+- Signals e `computed` para o estado da tela (filtro de estoque)
+- Service com injeção de dependência
+- `HttpClient` com Observables, convertidos em signal com `toSignal`
+- Rotas com parâmetro (`produtos/:id`) e lazy loading com `loadComponent`
+- PO UI: `po-page-list`, `po-table`, `po-page-default`, `po-widget`, `po-info`, `po-tag`, toolbar e menu
+
+**Back-end (.NET 10, Minimal API)**
+- Modelo `Produto` com propriedades
+- Interface `IProdutoService` como contrato e `ProdutoService` com a implementação
+- Injeção de dependência (`AddScoped`)
+- LINQ para filtrar e ordenar (rota de estoque baixo)
+- Respostas `200 OK` e `404 Not Found`
+- CORS liberado só para o front em `http://localhost:4200`
+
+## Estrutura
+
+```
+catalogo-mercado/
+├── api/                    # API em C# (ASP.NET Core)
+│   ├── Models/Produto.cs
+│   ├── Services/           # IProdutoService + ProdutoService
+│   └── Program.cs          # rotas, DI e CORS
+└── src/app/                # front em Angular
+    ├── produto-service.ts
+    ├── produto-lista/      # tabela de produtos
+    ├── produto-detalhe/    # detalhe do produto (carregado sob demanda)
+    └── app.routes.ts
+```
+
+## Endpoints da API
+
+| Método | Rota | Retorno |
+| --- | --- | --- |
+| GET | `/produtos` | Todos os produtos |
+| GET | `/produtos/{id}` | Um produto, ou 404 |
+| GET | `/produtos/estoque-baixo` | Produtos com estoque baixo, do menor para o maior |
+
+## Como rodar
+
+Pré-requisitos: Node.js 22, Angular CLI e .NET SDK 10.
+
+**1. API** (em um terminal)
 
 ```bash
+cd api
+dotnet watch
+```
+
+A API sobe em `http://localhost:5065`.
+
+**2. Front-end** (em outro terminal, na raiz do projeto)
+
+```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abra `http://localhost:4200`.
 
-## Code scaffolding
+## Próximos passos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Cadastro, edição e exclusão de produtos (CRUD completo)
+- Persistência em banco com Entity Framework no lugar da lista em memória
