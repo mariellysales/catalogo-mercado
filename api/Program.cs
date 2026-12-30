@@ -20,4 +20,12 @@ app.MapGet("/produtos/{id}", (int id, IProdutoService service) =>
 
 app.MapGet("/produtos/estoque-baixo", (IProdutoService service) => service.ListarEstoqueBaixo());
 
+app.MapGet("v2/produtos", (IProdutoService service, string? nome, int page = 1, int pageSize = 10) =>
+{
+    if (page < 1 || pageSize < 1 || pageSize > 50)
+        return Results.BadRequest(new { erro = "page deve ser 1 ou mais, pagesize entre 1 e 50" });
+
+    return Results.Ok(service.ListarPaginado(nome, page, pageSize));
+});
+
 app.Run();

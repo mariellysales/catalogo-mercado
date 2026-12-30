@@ -21,4 +21,19 @@ public class ProdutoService : IProdutoService
             .Where(p => p.Estoque <= limite)
             .OrderBy(p => p.Estoque)
             .ToList();
+
+    public PaginaDeProdutos ListarPaginado(string? nome, int page, int pageSize)
+    {
+        var filtrados = string.IsNullOrWhiteSpace(nome)
+            ? _produtos
+            : _produtos.Where(p => p.Nome.Contains(nome, StringComparison.OrdinalIgnoreCase)).ToList();
+
+        return new PaginaDeProdutos
+        {
+            Page = page,
+            PageSize = pageSize,
+            Total = filtrados.Count,
+            Items = filtrados.Skip((page - 1) * pageSize).Take(pageSize).ToList(),
+        };
+    }
 }

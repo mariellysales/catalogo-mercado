@@ -8,4 +8,5 @@ public interface IProdutoService
     Produto? BuscaPorId(int id);
 
     List<Produto> ListarEstoqueBaixo(int limite = 5);
+    PaginaDeProdutos ListarPaginado(string? nome, int page, int pageSize);
 }
